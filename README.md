@@ -6,6 +6,8 @@
 
 Rocus Extension Github Repo: https://github.com/Othmanali02/rocus-extension
 
+**Benchmarks:** measured load times, memory, per-save cost and clustering quality, with method and limits, are in [BENCHMARKS.md](BENCHMARKS.md).
+
 ---
 
 ## Features
@@ -105,10 +107,10 @@ When you save a website via the browser extension:
 2. **Summarization**: In Local mode, Qwen2.5-0.5B runs on your GPU through [WebLLM](https://github.com/mlc-ai/web-llm) (WebGPU) and writes a 2-3 sentence summary. In Cloud mode, the backend sends the page to Claude Haiku for the summary.
 3. **Topic Extraction**: The same model picks 1-2 word topics for the content
 4. **Embedding Generation**: MiniLM-L6 runs on the CPU through [Transformers.js](https://github.com/xenova/transformers.js) 2.17 (ONNX Runtime Web, WASM backend) and turns the summary into a 384-dimensional vector. This always happens in your browser, in both modes.
-5. **Clustering**: Cosine similarity groups semantically related websites together
+5. **Clustering**: The page joins the cluster whose centroid (average embedding) it's most similar to, or starts a new one. See [BENCHMARKS.md](BENCHMARKS.md#clustering-quality) for how this was chosen and measured
 6. **Graph Update**: New nodes and connections are added to your knowledge graph
 
-In Local mode, all of this happens on your machine. See [What leaves your device](#what-leaves-your-device) for the exact list of what is sent in each mode.
+In Local mode, all of this happens on your machine. See [What leaves your device](#what-leaves-your-device) for the exact list of what is sent in each mode. For what each step costs on real hardware (about 28 s per page on a 2017 laptop GPU) and how well the clustering works, see [BENCHMARKS.md](BENCHMARKS.md).
 
 ### Technology Stack
 

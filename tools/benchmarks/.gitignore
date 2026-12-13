@@ -1,0 +1,7 @@
+node_modules/
+models/
+data/
+out/
+.dl/
+rocus_utils*.mjs
+package-lock.json

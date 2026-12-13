@@ -1,0 +1,12 @@
+{
+  "name": "rocus-measure",
+  "private": true,
+  "type": "module",
+  "description": "Offline measurements behind BENCHMARKS.md (repo root).",
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1",
+    "stemmer": "2.0.1",
+    "vue": "3.5.45",
+    "puppeteer-core": "25.18.1"
+  }
+}
